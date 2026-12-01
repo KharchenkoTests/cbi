@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Копенгагенський опитувальник вигорання (CBI)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#F7F6F2',
+              ink: '#1A202C',
+              accent: '#1B4D4E',
+              accentHover: '#133839',
+              muted: '#5A6577',
+              border: '#E2E0D8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F7F6F2;
+      color: #1A202C;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .scale-btn {
+      transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .scale-btn:hover {
+      transform: translateY(-1px);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#1B4D4E] selection:text-white">
+
+  <!-- Top Header -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-[#E2E0D8] sticky top-0 z-30 no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#1B4D4E] text-white flex items-center justify-center font-semibold text-xs tracking-wider shadow-xs shrink-0">
+          CBI
+        </div>
+        <div>
+          <span class="text-sm font-semibold text-[#1A202C] block leading-tight">
+            Копенгагенський опитувальник вигорання (CBI)
+          </span>
+          <span class="text-xs text-[#5A6577] hidden sm:inline">
+            Copenhagen Burnout Inventory (T. S. Kristensen et al., 2005) • Диференціація джерел виснаження
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="resetTopBtn"
+          type="button"
+          onclick="openResetModal()"
+          class="hidden text-xs font-medium px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition"
+        >
+          Пройти заново
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- SCREEN 1: INTRO & METHODOLOGY DESCRIPTION -->
+    <section id="introScreen" class="bg-white rounded-2xl border border-[#E2E0D8] shadow-xs p-6 sm:p-10 space-y-8">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-[#F7F6F2] border border-[#E2E0D8] text-[#1B4D4E] text-xs font-semibold">
+          <span>Діагностичний модуль для кар'єрного консалтингу</span>
+          <span class="text-slate-300">•</span>
+          <span>19 запитань</span>
+          <span class="text-slate-300">•</span>
+          <span>Орієнтовний час: 4–5 хв</span>
+        </div>
+
+        <h1 class="font-editorial text-2xl sm:text-4xl font-semibold text-[#1A202C] tracking-tight leading-tight">
+          Копенгагенський опитувальник вигорання (CBI)
+        </h1>
+
+        <p class="text-sm sm:text-base font-medium text-[#1B4D4E]">
+          Діагностика джерел професійного та особистісного виснаження (T. S. Kristensen et al., 2005)
+        </p>
+
+        <p class="text-[#5A6577] text-sm sm:text-base leading-relaxed">
+          <strong>Copenhagen Burnout Inventory (CBI)</strong> дозволяє точно визначити не лише сам факт виснаження, а й його першоджерело. Опитувальник складається з <strong>19 запитань</strong>, розподілених між <strong>трьома незалежними шкалами</strong>. Кожна шкала обчислюється окремо у діапазоні від <strong>0 до 100 балів</strong> без зведення в єдиний інтегральний індекс.
+        </p>
+      </div>
+
+      <!-- 3 Independent Domains Cards -->
+      <div class="space-y-4">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E]">
+          Три незалежні виміри оцінювання (шкала 0–100 балів)
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#F7F6F2] rounded-xl p-5 border border-[#E2E0D8] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E]">Шкала 1 • 6 питань</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#1A202C]">Особистісне вигорання</h3>
+            <p class="text-xs text-[#5A6577] leading-relaxed">
+              <em>Personal Burnout.</em> Оцінює загальний рівень фізичного та психологічного виснаження людини незалежно від її сфери діяльності чи посади.
+            </p>
+          </div>
+
+          <div class="bg-[#F7F6F2] rounded-xl p-5 border border-[#E2E0D8] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E]">Шкала 2 • 7 питань</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#1A202C]">Робоче вигорання</h3>
+            <p class="text-xs text-[#5A6577] leading-relaxed">
+              <em>Work-related Burnout.</em> Оцінює виснаження та внутрішню фрустрацію, безпосередньо пов'язані з робочими завданнями, навантаженням і професійним середовищем.
+            </p>
+          </div>
+
+          <div class="bg-[#F7F6F2] rounded-xl p-5 border border-[#E2E0D8] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E]">Шкала 3 • 6 питань</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#1A202C]">Управлінське / міжособистісне</h3>
+            <p class="text-xs text-[#5A6577] leading-relaxed">
+              <em>People-related Burnout.</em> Оцінює емоційну та енергетичну втому від постійної взаємодії з людьми — командою, підлеглими, партнерами чи клієнтами.
+            </p>
+          </div>
+        </div>
+
+        <!-- Scoring Scale Explanation -->
+        <div class="bg-[#F7F6F2]/80 rounded-xl p-5 border border-[#E2E0D8] space-y-2">
+          <h3 class="text-sm font-semibold text-[#1A202C]">
+            Шкала відповідей та система підрахунку
+          </h3>
+          <p class="text-xs sm:text-sm text-[#5A6577] leading-relaxed">
+            Кожне запитання оцінюється за 5-рівневою шкалою, де варіанти відповідей відповідають значенням <strong>0, 25, 50, 75 та 100 балів</strong>:
+          </p>
+          <ul class="text-xs sm:text-sm text-[#5A6577] space-y-1.5 leading-relaxed list-disc pl-5">
+            <li>
+              <strong>Для запитань про частоту:</strong> <em>Ніколи / Майже ніколи</em> (0) · <em>Рідко</em> (25) · <em>Іноді</em> (50) · <em>Часто</em> (75) · <em>Завжди</em> (100).
+            </li>
+            <li>
+              <strong>Для запитань про інтенсивність:</strong> <em>Зовсім ні</em> (0) · <em>Незначною мірою</em> (25) · <em>Помірно</em> (50) · <em>Значною мірою</em> (75) · <em>Надзвичайно сильно</em> (100).
+            </li>
+            <li>
+              Підсумковий показник за кожною з трьох шкал обчислюється як <strong>середнє арифметичне</strong> відповідей у межах цієї шкали (від 0 до 100 балів).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Optional Respondent Context & Start Button -->
+      <div class="border-t border-[#E2E0D8] pt-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="respondentName" class="block text-xs font-medium text-[#1A202C] mb-1.5">
+              ПІБ або роль респондента <span class="text-[#5A6577] font-normal">(необов'язково)</span>
+            </label>
+            <input
+              type="text"
+              id="respondentName"
+              placeholder="Наприклад: Андрій Савченко, CEO"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-sm text-[#1A202C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B4D4E]/20 focus:border-[#1B4D4E] transition"
+            />
+          </div>
+          <div>
+            <label for="sessionDate" class="block text-xs font-medium text-[#1A202C] mb-1.5">
+              Дата заповнення <span class="text-[#5A6577] font-normal">(необов'язково)</span>
+            </label>
+            <input
+              type="text"
+              id="sessionDate"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-sm text-[#1A202C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1B4D4E]/20 focus:border-[#1B4D4E] transition"
+            />
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <button
+            type="button"
+            onclick="startAssessment()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#1B4D4E] hover:bg-[#133839] text-white font-medium text-sm transition shadow-xs flex items-center justify-center gap-2"
+          >
+            <span>Розпочати діагностику</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: STEP-BY-STEP QUESTIONNAIRE (3 THEMATIC SECTIONS) -->
+    <section id="quizScreen" class="hidden space-y-6">
+      <!-- Progress & Section Header -->
+      <div class="bg-white rounded-2xl border border-[#E2E0D8] p-4 sm:p-5 shadow-xs sticky top-18 z-20">
+        <div class="flex items-center justify-between text-xs font-medium text-[#5A6577] mb-2">
+          <span id="sectionStepTitle" class="text-[#1A202C] font-semibold">Розділ 1 з 3 • Особистісне вигорання</span>
+          <span id="progressCounter">Заповнено: 0 / 19 (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-[#F7F6F2] rounded-full overflow-hidden border border-[#E2E0D8]/60">
+          <div id="progressBar" class="h-full bg-[#1B4D4E] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="sectionSubtitle" class="text-xs text-[#5A6577] mt-2.5 leading-relaxed"></p>
+      </div>
+
+      <!-- Validation Alert -->
+      <div id="validationAlert" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
+        <span>Будь ласка, надайте відповідь на всі виділені запитання перед переходом до наступного розділу.</span>
+        <button type="button" onclick="hideValidation()" class="text-amber-800 hover:text-amber-950 font-semibold text-xs ml-4">Закрити</button>
+      </div>
+
+      <!-- Questions List -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-2 pb-6">
+        <button
+          id="prevStepBtn"
+          type="button"
+          onclick="prevStep()"
+          class="px-5 py-3 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F7F6F2] text-[#1A202C] font-medium text-sm transition"
+        >
+          ← Назад
+        </button>
+
+        <span id="stepIndicator" class="text-xs font-medium text-[#5A6577]">Розділ 1 з 3</span>
+
+        <button
+          id="nextStepBtn"
+          type="button"
+          onclick="nextStep()"
+          class="px-6 py-3 rounded-xl bg-[#1B4D4E] hover:bg-[#133839] text-white font-medium text-sm transition shadow-xs"
+        >
+          Далі →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINAL DIAGNOSTIC REPORT -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <!-- Report Header & Export Controls -->
+      <div class="bg-[#1A202C] text-white rounded-2xl p-6 sm:p-8 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-teal-300 font-semibold mb-1">
+              Діагностичний звіт • Копенгагенський опитувальник вигорання (CBI)
+            </div>
+            <h2 id="reportMainTitle" class="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight">
+              Профіль джерел професійного та особистісного виснаження
+            </h2>
+            <p id="reportSubtitle" class="text-sm text-slate-300 mt-1"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button
+              type="button"
+              onclick="copyReportToClipboard()"
+              class="px-4 py-2.5 rounded-xl bg-white text-[#1A202C] hover:bg-slate-100 font-semibold text-sm transition flex items-center gap-2 shadow-xs"
+            >
+              <svg class="w-4 h-4 text-[#1B4D4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Скопіювати звіт для консультанта</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="downloadTxtReport()"
+              class="px-4 py-2.5 rounded-xl bg-[#1B4D4E] hover:bg-[#133839] text-white font-medium text-sm border border-teal-700/60 transition"
+            >
+              Завантажити .TXT
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Quantitative Scores Across 3 Domains -->
+      <div class="bg-white rounded-2xl border border-[#E2E0D8] p-6 sm:p-8 shadow-xs print-card space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E2E0D8] pb-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E] mb-1">1. Кількісні показники за трьома шкалами</div>
+            <h3 class="text-lg font-semibold text-[#1A202C]">Розподіл виснаження за сферами навантаження (0–100 балів)</h3>
+          </div>
+          <div class="text-xs text-[#5A6577]">
+            Поріг підвищеного ризику (Kristensen et al.): <strong class="text-[#1A202C]">≥ 50 балів</strong>
+          </div>
+        </div>
+
+        <div id="domainCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+
+        <div class="bg-[#F7F6F2] rounded-xl p-4 border border-[#E2E0D8] text-xs text-[#5A6577] leading-relaxed">
+          <strong class="text-[#1A202C]">Орієнтир інтерпретації (T. S. Kristensen et al., 2005):</strong>
+          кожна шкала оцінюється автономно від <strong>0</strong> до <strong>100 балів</strong>. Показник <strong>&lt; 50 балів</strong> знаходиться нижче порогу ризику; показник <strong>≥ 50 балів</strong> свідчить про перевищення порогу ризику вигорання у відповідній сфері.
+        </div>
+      </div>
+
+      <!-- 2. Diagnostic Synthesis & Session Focus -->
+      <div class="bg-white rounded-2xl border border-[#E2E0D8] p-6 sm:p-8 shadow-xs print-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E0D8] pb-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E] mb-1">2. Діагностичний синтез</div>
+            <h3 class="text-lg font-semibold text-[#1A202C]">Провідний драйвер виснаження та фокус консультаційної сесії</h3>
+          </div>
+          <span id="primaryDriverBadge" class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-semibold border"></span>
+        </div>
+
+        <div id="synthesisContent" class="space-y-4"></div>
+      </div>
+
+      <!-- Footer Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+        <button
+          type="button"
+          onclick="returnToEdit()"
+          class="px-4 py-2.5 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F7F6F2] text-[#1A202C] font-medium text-sm transition"
+        >
+          ← Переглянути або змінити відповіді
+        </button>
+
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/60 hover:bg-rose-50 text-rose-700 font-medium text-sm transition"
+        >
+          Пройти заново
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#1A202C] text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Звіт скопійовано</span>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#E2E0D8]">
+      <h3 class="text-base font-semibold text-[#1A202C] mb-2">Пройти опитувальник заново?</h3>
+      <p class="text-sm text-[#5A6577] mb-5">Усі поточні відповіді та сформований звіт буде очищено.</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-[#CBD5E1] text-[#1A202C] text-sm font-medium hover:bg-[#F7F6F2]">
+          Скасувати
+        </button>
+        <button type="button" onclick="executeReset()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">
+          Очистити
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#E2E0D8] py-5 text-center text-xs text-[#5A6577] no-print">
+    Copenhagen Burnout Inventory (CBI) • T. S. Kristensen, M. Borritz, E. Villadsen, & K. B. Christensen (2005)
+  </footer>
+
+  <script>
+    // Set default current date on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('sessionDate');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toLocaleDateString('uk-UA');
+      }
+    });
+
+    // =========================================================================
+    // COPENHAGEN BURNOUT INVENTORY (CBI) — 19 ITEMS (KRISTENSEN ET AL., 2005)
+    // =========================================================================
+    const FREQUENCY_OPTIONS = [
+      { value: 0,   label: "Ніколи / Майже ніколи" },
+      { value: 25,  label: "Рідко" },
+      { value: 50,  label: "Іноді" },
+      { value: 75,  label: "Часто" },
+      { value: 100, label: "Завжди" }
+    ];
+
+    const INTENSITY_OPTIONS = [
+      { value: 0,   label: "Зовсім ні" },
+      { value: 25,  label: "Незначною мірою" },
+      { value: 50,  label: "Помірно" },
+      { value: 75,  label: "Значною мірою" },
+      { value: 100, label: "Надзвичайно сильно" }
+    ];
+
+    const CBI_ITEMS = [
+      // Section 1: Особистісне вигорання (1–6) — frequency scale
+      { id: 1, domain: 'personal', scaleType: 'frequency', reverse: false, text: "Як часто ви почуваєтеся втомленим(ою)?" },
+      { id: 2, domain: 'personal', scaleType: 'frequency', reverse: false, text: "Як часто ви почуваєтеся фізично виснаженим(ою)?" },
+      { id: 3, domain: 'personal', scaleType: 'frequency', reverse: false, text: "Як часто ви почуваєтеся емоційно виснаженим(ою)?" },
+      { id: 4, domain: 'personal', scaleType: 'frequency', reverse: false, text: "Як часто ви думаєте: «Я більше не можу цього витримувати»?" },
+      { id: 5, domain: 'personal', scaleType: 'frequency', reverse: false, text: "Як часто ви почуваєтеся знесиленим(ою) та «вичавленим(ою)»?" },
+      { id: 6, domain: 'personal', scaleType: 'frequency', reverse: false, text: "Як часто ви почуваєтеся слабким(ою) і вразливим(ою) до хвороб?" },
+
+      // Section 2: Робоче вигорання (7–13) — 7–9 intensity, 10–13 frequency (13 reverse)
+      { id: 7,  domain: 'work', scaleType: 'intensity', reverse: false, text: "Чи є ваша робота емоційно виснажливою?" },
+      { id: 8,  domain: 'work', scaleType: 'intensity', reverse: false, text: "Чи почуваєтеся ви вигорілим(ою) через свою роботу?" },
+      { id: 9,  domain: 'work', scaleType: 'intensity', reverse: false, text: "Чи викликає ваша робота відчуття фрустрації та внутрішнього розчарування?" },
+      { id: 10, domain: 'work', scaleType: 'frequency', reverse: false, text: "Чи почуваєтеся ви виснаженим(ою) наприкінці робочого дня?" },
+      { id: 11, domain: 'work', scaleType: 'frequency', reverse: false, text: "Чи почуваєтеся ви втомленим(ою) вранці при одній думці про ще один робочий день?" },
+      { id: 12, domain: 'work', scaleType: 'frequency', reverse: false, text: "Чи відчуваєте ви, що кожна робоча година забирає у вас багато сил?" },
+      { id: 13, domain: 'work', scaleType: 'frequency', reverse: true,  text: "Чи вистачає вам енергії для сім'ї та друзів у вільний час?" },
+
+      // Section 3: Управлінське / міжособистісне вигорання (14–19) — 14–17 intensity, 18–19 frequency
+      { id: 14, domain: 'people', scaleType: 'intensity', reverse: false, text: "Чи складно вам працювати з людьми (командою, підлеглими, партнерами, клієнтами)?" },
+      { id: 15, domain: 'people', scaleType: 'intensity', reverse: false, text: "Чи викликає у вас розчарування або фрустрацію робота з людьми?" },
+      { id: 16, domain: 'people', scaleType: 'intensity', reverse: false, text: "Чи забирає у вас робота з людьми всю енергію?" },
+      { id: 17, domain: 'people', scaleType: 'intensity', reverse: false, text: "Чи відчуваєте ви, що віддаєте людям більше, ніж отримуєте натомість?" },
+      { id: 18, domain: 'people', scaleType: 'frequency', reverse: false, text: "Чи втомлюєтеся ви від роботи з людьми?" },
+      { id: 19, domain: 'people', scaleType: 'frequency', reverse: false, text: "Чи буває у вас думка, скільки ще ви зможете продовжувати працювати з людьми?" }
+    ];
+
+    const SECTIONS = [
+      {
+        title: "Розділ 1 з 3 • Особистісне вигорання (запитання 1–6)",
+        subtitle: "Оцініть загальний рівень вашої фізичної та психологічної втоми останнім часом, незалежно від конкретних робочих завдань.",
+        ids: [1, 2, 3, 4, 5, 6]
+      },
+      {
+        title: "Розділ 2 з 3 • Робоче вигорання (запитання 7–13)",
+        subtitle: "Оцініть, наскільки виснаження та напруга пов'язані безпосередньо з вашою роботою, навантаженням і професійною роллю.",
+        ids: [7, 8, 9, 10, 11, 12, 13]
+      },
+      {
+        title: "Розділ 3 з 3 • Управлінське та міжособистісне вигорання (запитання 14–19)",
+        subtitle: "Оцініть рівень енергетичного та емоційного навантаження від взаємодії з людьми в робочому контексті (командою, підлеглими, партнерами, клієнтами).",
+        ids: [14, 15, 16, 17, 18, 19]
+      }
+    ];
+
+    let responses = {}; // { [1..19]: 0 | 25 | 50 | 75 | 100 }
+    let currentSectionIdx = 0;
+    let lastReportData = null;
+
+    function startAssessment() {
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('resetTopBtn').classList.remove('hidden');
+      renderSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSection() {
+      const section = SECTIONS[currentSectionIdx];
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      document.getElementById('sectionStepTitle').textContent = section.title;
+      document.getElementById('sectionSubtitle').textContent = section.subtitle;
+      document.getElementById('stepIndicator').textContent = `Розділ ${currentSectionIdx + 1} з ${SECTIONS.length}`;
+
+      const prevBtn = document.getElementById('prevStepBtn');
+      prevBtn.textContent = currentSectionIdx === 0 ? "← До опису методики" : "← Попередній розділ";
+
+      const nextBtn = document.getElementById('nextStepBtn');
+      if (currentSectionIdx === SECTIONS.length - 1) {
+        nextBtn.textContent = "Сформувати діагностичний звіт →";
+        nextBtn.classList.remove('bg-[#1B4D4E]', 'hover:bg-[#133839]');
+        nextBtn.classList.add('bg-emerald-700', 'hover:bg-emerald-800');
+      } else {
+        nextBtn.textContent = "Наступний розділ →";
+        nextBtn.classList.add('bg-[#1B4D4E]', 'hover:bg-[#133839]');
+        nextBtn.classList.remove('bg-emerald-700', 'hover:bg-emerald-800');
+      }
+
+      section.ids.forEach(id => {
+        const item = CBI_ITEMS.find(q => q.id === id);
+        const options = item.scaleType === 'frequency' ? FREQUENCY_OPTIONS : INTENSITY_OPTIONS;
+        const selected = responses[id] !== undefined ? responses[id] : null;
+
+        const card = document.createElement('div');
+        card.id = `card-q-${id}`;
+        card.className = "bg-white rounded-2xl border border-[#E2E0D8] p-5 sm:p-6 shadow-xs transition-all";
+
+        const buttonsHtml = options.map(opt => {
+          const isSelected = selected === opt.value;
+          const btnClass = isSelected
+            ? 'bg-[#1B4D4E] text-white border-[#1B4D4E] font-semibold shadow-xs'
+            : 'bg-[#F7F6F2] text-[#1A202C] border-[#E2E0D8] hover:border-[#1B4D4E]/50 hover:bg-slate-100 font-medium';
+
+          return `
+            <button
+              type="button"
+              onclick="selectAnswer(${id}, ${opt.value})"
+              class="scale-btn px-2.5 py-2.5 sm:py-3 rounded-xl border text-xs text-center leading-snug flex flex-col items-center justify-center ${btnClass}"
+            >
+              <span>${opt.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3.5 mb-4">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#1B4D4E]/10 text-[#1B4D4E] text-xs font-semibold shrink-0 mt-0.5">
+              ${id}
+            </span>
+            <p class="text-[#1A202C] text-sm sm:text-base font-medium leading-snug">
+              ${item.text}
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            ${buttonsHtml}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function selectAnswer(id, val) {
+      responses[id] = val;
+      hideValidation();
+
+      const item = CBI_ITEMS.find(q => q.id === id);
+      const options = item.scaleType === 'frequency' ? FREQUENCY_OPTIONS : INTENSITY_OPTIONS;
+
+      const card = document.getElementById(`card-q-${id}`);
+      if (card) {
+        card.classList.remove('ring-2', 'ring-amber-400', 'border-amber-300');
+        const buttons = card.querySelectorAll('button');
+        buttons.forEach((btn, idx) => {
+          const optVal = options[idx].value;
+          btn.className = optVal === val
+            ? 'scale-btn px-2.5 py-2.5 sm:py-3 rounded-xl border text-xs text-center leading-snug flex flex-col items-center justify-center bg-[#1B4D4E] text-white border-[#1B4D4E] font-semibold shadow-xs'
+            : 'scale-btn px-2.5 py-2.5 sm:py-3 rounded-xl border text-xs text-center leading-snug flex flex-col items-center justify-center bg-[#F7F6F2] text-[#1A202C] border-[#E2E0D8] hover:border-[#1B4D4E]/50 hover:bg-slate-100 font-medium';
+        });
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(responses).length;
+      const pct = Math.round((answeredCount / CBI_ITEMS.length) * 100);
+      document.getElementById('progressCounter').textContent = `Заповнено: ${answeredCount} / ${CBI_ITEMS.length} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function prevStep() {
+      hideValidation();
+      if (currentSectionIdx > 0) {
+        currentSectionIdx--;
+        renderSection();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById('quizScreen').classList.add('hidden');
+        document.getElementById('introScreen').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextStep() {
+      const section = SECTIONS[currentSectionIdx];
+      const missing = section.ids.filter(id => responses[id] === undefined);
+
+      if (missing.length > 0) {
+        document.getElementById('validationAlert').classList.remove('hidden');
+        missing.forEach(id => {
+          const card = document.getElementById(`card-q-${id}`);
+          if (card) card.classList.add('ring-2', 'ring-amber-400', 'border-amber-300');
+        });
+        const firstMissing = document.getElementById(`card-q-${missing[0]}`);
+        if (firstMissing) firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      hideValidation();
+      if (currentSectionIdx < SECTIONS.length - 1) {
+        currentSectionIdx++;
+        renderSection();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        computeAndRenderReport();
+      }
+    }
+
+    function hideValidation() {
+      document.getElementById('validationAlert').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // SCORING & REPORT GENERATION
+    // =========================================================================
+    function getThresholdState(score) {
+      if (score >= 50) {
+        return {
+          isRisk: true,
+          label: "Зона підвищеного ризику (≥ 50)",
+          barColor: "bg-amber-600",
+          textColor: "text-amber-800"
+        };
+      }
+      return {
+        isRisk: false,
+        label: "Нижче порогу ризику (< 50)",
+        barColor: "bg-[#1B4D4E]",
+        textColor: "text-emerald-700"
+      };
+    }
+
+    function computeAndRenderReport() {
+      const scored = CBI_ITEMS.map(item => {
+        const raw = responses[item.id];
+        const finalScore = item.reverse ? (100 - raw) : raw;
+        return { ...item, raw, finalScore };
+      });
+
+      const calcMean = (domainKey) => {
+        const items = scored.filter(i => i.domain === domainKey);
+        const sum = items.reduce((acc, i) => acc + i.finalScore, 0);
+        return Number((sum / items.length).toFixed(1));
+      };
+
+      const personalScore = calcMean('personal');
+      const workScore = calcMean('work');
+      const peopleScore = calcMean('people');
+
+      const personalState = getThresholdState(personalScore);
+      const workState = getThresholdState(workScore);
+      const peopleState = getThresholdState(peopleScore);
+
+      const domains = [
+        {
+          key: 'personal',
+          title: 'Особистісне вигорання',
+          subtitle: 'Personal Burnout (6 запитань)',
+          score: personalScore,
+          state: personalState,
+          desc: 'Загальна фізична та емоційна втома незалежно від сфери діяльності.'
+        },
+        {
+          key: 'work',
+          title: 'Робоче вигорання',
+          subtitle: 'Work-related Burnout (7 запитань)',
+          score: workScore,
+          state: workState,
+          desc: 'Виснаження та фрустрація, пов’язані з робочим навантаженням і завданнями.'
+        },
+        {
+          key: 'people',
+          title: 'Управлінське / міжособистісне',
+          subtitle: 'People-related Burnout (6 запитань)',
+          score: peopleScore,
+          state: peopleState,
+          desc: 'Емоційна втома від постійної комунікації та відповідальності за людей.'
+        }
+      ];
+
+      // Determine primary driver and Socratic consultation focus
+      const sortedDomains = [...domains].sort((a, b) => b.score - a.score);
+      const topDomain = sortedDomains[0];
+      const riskDomains = domains.filter(d => d.state.isRisk);
+
+      let synthesis = {};
+
+      if (riskDomains.length === 0) {
+        synthesis = {
+          badge: "Нижче порогу ризику за всіма 3 шкалами (< 50)",
+          badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+          headline: "Енергетичний та емоційний ресурс збережений у всіх трьох сферах",
+          summary: `Показники за всіма шкалами знаходяться нижче порогу ризику (Особистісне: ${personalScore}, Робоче: ${workScore}, Управлінське: ${peopleScore}). Це свідчить про відсутність хронічного виснаження як драйвера змін — кар'єрне рішення можна проєктувати з позиції стратегічного зростання, масштабування або пошуку нових викликів.`,
+          socraticQuestions: [
+            "Якщо ресурсу достатньо, що саме в поточній ролі перестало давати відчуття масштабу чи професійного драйву?",
+            "Який наступний кар'єрний крок ви б обрали, якби не потрібно було ні від чого «тікати»?"
+          ]
+        };
+      } else if (riskDomains.length === 3) {
+        synthesis = {
+          badge: "Системне перевантаження (≥ 50 за всіма 3 шкалами)",
+          badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
+          headline: `Високе виснаження охоплює всі сфери; найвищий показник — «${topDomain.title}» (${topDomain.score})`,
+          summary: `Поріг ризику перевищено одночасно в особистісному (${personalScore}), робочому (${workScore}) та управлінському (${peopleScore}) вимірах. Коли виснаження стає тотальним, існує високий ризик прийняти радикальне рішення про вихід із ролі виключно для зняття гострої перевтоми. На сесії варто спершу відокремити протокол відновлення базового ресурсу від стратегічних кар'єрних рішень.`,
+          socraticQuestions: [
+            "Яке рішення щодо вашої ролі чи графіка зняло б 30% тиску вже в найближчі два тижні без спалювання мостів?",
+            "Де проходить межа між втомою від надмірного навантаження та реальною втратою ціннісного зв'язку з вашою справою?"
+          ]
+        };
+      } else if (topDomain.key === 'people' && peopleState.isRisk) {
+        synthesis = {
+          badge: `Провідний драйвер: Управлінське / міжособистісне (${peopleScore})`,
+          badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+          headline: "Основне джерело виснаження — інтенсивність управлінської та міжособистісної взаємодії",
+          summary: `Найвище навантаження зафіксовано у взаємодії з людьми (${peopleScore} балів) порівняно з робочими завданнями (${workScore}) та загальним фоном (${personalScore}). Керівник виснажується не стільки від складності бізнес-задач, скільки від постійного емоційного контейнування команди, переговорів та людей. На сесії доцільно дослідити зміну формату ролі (наприклад, перехід до стратегічного консалтингу, advisory, експертного треку або перебудову управлінської вертикалі).`,
+          socraticQuestions: [
+            "Яка саме частина взаємодії з людьми (опіка, контроль, конфлікти чи очікування) забирає найбільше вашої енергії?",
+            "Як виглядала б ваша ідеальна роль, якби частку операційного управління людьми вдалося скоротити вдвічі?"
+          ]
+        };
+      } else if (topDomain.key === 'work' && workState.isRisk) {
+        synthesis = {
+          badge: `Провідний драйвер: Робоче вигорання (${workScore})`,
+          badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+          headline: "Виснаження сфокусоване безпосередньо в поточній ролі, навантаженні або організаційному середовищі",
+          summary: `Робоче вигорання (${workScore} балів) помітно перевищує особистісний фон (${personalScore}) та втому від комунікацій (${peopleScore}). Це вказує на те, що джерелом виснаження є саме конфігурація поточної посади, процеси або культура компанії, а не загальна криза ресурсу. Це сильний аргумент на користь редизайну ролі або зміни компанії.`,
+          socraticQuestions: [
+            "Що саме у вашій поточній роботі створює найбільшу фрустрацію — обсяг завдань, правила гри в компанії чи відсутність автономії?",
+            "Чи є у вас мандат змінити архітектуру цієї ролі всередині компанії, чи єдиний вихід — зміна середовища?"
+          ]
+        };
+      } else {
+        synthesis = {
+          badge: `Провідний драйвер: Особистісне вигорання (${personalScore})`,
+          badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+          headline: "Загальне фізичне та психологічне виснаження перевищує суто робочі показники",
+          summary: `Показник особистісного вигорання (${personalScore} балів) є найвищим і перевищує поріг ризику, тоді як робочий (${workScore}) та міжособистісний (${peopleScore}) показники нижчі. Це важливий сигнал: втома накопичується на рівні загального життєвого контексту, здоров'я або тривалого стресу поза межами самих лише посадових обов'язків. Зміна роботи сама по собі може не вирішити проблему без перегляду режиму відновлення.`,
+          socraticQuestions: [
+            "Які позаробочі фактори або хронічні зобов'язання зараз забирають ваш ресурс нарівні з бізнесом?",
+            "Що зміниться у вашому самопочутті, якщо завтра ви отримаєте нову посаду, але збережете поточний спосіб життя та відновлення?"
+          ]
+        };
+      }
+
+      lastReportData = {
+        domains,
+        synthesis
+      };
+
+      // Render Header Info
+      const rName = document.getElementById('respondentName').value.trim();
+      const sDate = document.getElementById('sessionDate').value.trim() || new Date().toLocaleDateString('uk-UA');
+      document.getElementById('reportMainTitle').textContent = rName
+        ? `Результати CBI: ${rName}`
+        : "Профіль джерел професійного та особистісного виснаження";
+      document.getElementById('reportSubtitle').textContent = `Дата: ${sDate} • Copenhagen Burnout Inventory (19 запитань)`;
+
+      // Render 3 Domain Cards
+      document.getElementById('domainCardsContainer').innerHTML = domains.map(d => {
+        const barWidth = Math.min(100, Math.max(4, d.score));
+        return `
+          <div class="p-5 rounded-xl bg-[#F7F6F2] border border-[#E2E0D8] flex flex-col justify-between space-y-3">
+            <div class="space-y-1">
+              <div class="text-xs font-medium text-[#5A6577]">${d.subtitle}</div>
+              <div class="flex items-baseline justify-between gap-2">
+                <h4 class="text-base font-semibold text-[#1A202C]">${d.title}</h4>
+                <span class="text-xl font-bold text-[#1A202C] tabular-nums">${d.score.toFixed(1)} <span class="text-xs font-normal text-[#5A6577]">/ 100</span></span>
+              </div>
+              <p class="text-xs text-[#5A6577] leading-relaxed pt-0.5">${d.desc}</p>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="relative w-full h-3 bg-white rounded-full overflow-hidden border border-[#E2E0D8]">
+                <div class="h-full ${d.state.barColor} rounded-full transition-all duration-500" style="width: ${barWidth}%"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-slate-800/65" style="left: 50%" title="Поріг ризику: 50 балів"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold ${d.state.textColor}">${d.state.label}</span>
+                <span class="text-[#5A6577]">Поріг: 50</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Synthesis Block
+      const badgeEl = document.getElementById('primaryDriverBadge');
+      badgeEl.className = `inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-semibold border ${synthesis.badgeClass}`;
+      badgeEl.textContent = synthesis.badge;
+
+      document.getElementById('synthesisContent').innerHTML = `
+        <h4 class="text-base font-semibold text-[#1A202C]">${synthesis.headline}</h4>
+        <p class="text-sm text-[#5A6577] leading-relaxed">${synthesis.summary}</p>
+      `;
+
+      // Show Report Screen
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildConsultantReportText() {
+      const rName = document.getElementById('respondentName').value.trim() || "Не вказано";
+      const sDate = document.getElementById('sessionDate').value.trim() || new Date().toLocaleDateString('uk-UA');
+      const d = lastReportData;
+
+      const lines = [
+        "ЗВІТ ЗА КОПЕНГАГЕНСЬКИМ ОПИТУВАЛЬНИКОМ ВИГОРАННЯ (CBI)",
+        "Методика: Copenhagen Burnout Inventory (T. S. Kristensen et al., 2005)",
+        `Респондент: ${rName}`,
+        `Дата: ${sDate}`,
+        "======================================================================",
+        "1. ПОКАЗНИКИ ЗА ТРЬОМА НЕЗАЛЕЖНИМИ ШКАЛАМИ (0–100 балів, поріг ≥ 50):"
+      ];
+
+      d.domains.forEach(dom => {
+        lines.push(`• ${dom.title}: ${dom.score.toFixed(1)} / 100 — ${dom.state.label}`);
+      });
+
+      lines.push("======================================================================");
+      lines.push("2. ДІАГНОСТИЧНИЙ СИНТЕЗ ТА ФОКУС СЕСІЇ:");
+      lines.push(`• Висновок: ${d.synthesis.headline}`);
+      lines.push(`• Аналіз: ${d.synthesis.summary}`);
+
+      return lines.join('\n');
+    }
+
+    function copyReportToClipboard() {
+      const text = buildConsultantReportText();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast("Звіт скопійовано в буфер обміну");
+      } catch (err) {
+        showToast("Не вдалося скопіювати. Використайте завантаження .TXT");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadTxtReport() {
+      const text = buildConsultantReportText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = document.getElementById('respondentName').value.trim().replace(/\s+/g, '_') || 'CBI_Report';
+      a.href = url;
+      a.download = `CBI_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Файл звіту (.TXT) завантажено");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function returnToEdit() {
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      currentSectionIdx = 0;
+      renderSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function executeReset() {
+      responses = {};
+      currentSectionIdx = 0;
+      lastReportData = null;
+      document.getElementById('respondentName').value = '';
+      document.getElementById('sessionDate').value = new Date().toLocaleDateString('uk-UA');
+      closeResetModal();
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('resetTopBtn').classList.add('hidden');
+      document.getElementById('introScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
