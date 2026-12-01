@@ -99,7 +99,7 @@
     <section id="introScreen" class="bg-white rounded-2xl border border-[#E2E0D8] shadow-xs p-6 sm:p-10 space-y-8">
       <div class="max-w-3xl space-y-4">
         <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-[#F7F6F2] border border-[#E2E0D8] text-[#1B4D4E] text-xs font-semibold">
-          <span>Діагностичний модуль для кар'єрного консалтингу</span>
+          <span>Модуль для кар'єрного консалтингу</span>
           <span class="text-slate-300">•</span>
           <span>19 запитань</span>
           <span class="text-slate-300">•</span>
@@ -111,7 +111,7 @@
         </h1>
 
         <p class="text-sm sm:text-base font-medium text-[#1B4D4E]">
-          Діагностика джерел професійного та особистісного виснаження (T. S. Kristensen et al., 2005)
+          Оцінка джерел професійного та особистісного виснаження (T. S. Kristensen et al., 2005)
         </p>
 
         <p class="text-[#5A6577] text-sm sm:text-base leading-relaxed">
@@ -205,13 +205,17 @@
           </div>
         </div>
 
+        <p class="text-xs text-[#5A6577] leading-relaxed">
+          Відповіді обробляються лише у вашому браузері й не надсилаються на сервер. Ім'я та дата потрапляють тільки у звіт, який ви самі скопіюєте або завантажите.
+        </p>
+
         <div class="pt-1">
           <button
             type="button"
             onclick="startAssessment()"
             class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#1B4D4E] hover:bg-[#133839] text-white font-medium text-sm transition shadow-xs flex items-center justify-center gap-2"
           >
-            <span>Розпочати діагностику</span>
+            <span>Розпочати опитування</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
@@ -267,14 +271,14 @@
       </div>
     </section>
 
-    <!-- SCREEN 3: FINAL DIAGNOSTIC REPORT -->
+    <!-- SCREEN 3: FINAL REPORT -->
     <section id="resultsScreen" class="hidden space-y-6">
       <!-- Report Header & Export Controls -->
       <div class="bg-[#1A202C] text-white rounded-2xl p-6 sm:p-8 shadow-xs">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <div class="text-xs uppercase tracking-widest text-teal-300 font-semibold mb-1">
-              Діагностичний звіт • Копенгагенський опитувальник вигорання (CBI)
+              Профіль виснаження • Копенгагенський опитувальник вигорання (CBI)
             </div>
             <h2 id="reportMainTitle" class="font-editorial text-2xl sm:text-3xl font-semibold tracking-tight">
               Профіль джерел професійного та особистісного виснаження
@@ -313,23 +317,23 @@
             <h3 class="text-lg font-semibold text-[#1A202C]">Розподіл виснаження за сферами навантаження (0–100 балів)</h3>
           </div>
           <div class="text-xs text-[#5A6577]">
-            Поріг підвищеного ризику (Kristensen et al.): <strong class="text-[#1A202C]">≥ 50 балів</strong>
+            Орієнтовний поріг (дослідження PUMA): <strong class="text-[#1A202C]">≥ 50 балів</strong>
           </div>
         </div>
 
         <div id="domainCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
 
         <div class="bg-[#F7F6F2] rounded-xl p-4 border border-[#E2E0D8] text-xs text-[#5A6577] leading-relaxed">
-          <strong class="text-[#1A202C]">Орієнтир інтерпретації (T. S. Kristensen et al., 2005):</strong>
-          кожна шкала оцінюється автономно від <strong>0</strong> до <strong>100 балів</strong>. Показник <strong>&lt; 50 балів</strong> знаходиться нижче порогу ризику; показник <strong>≥ 50 балів</strong> свідчить про перевищення порогу ризику вигорання у відповідній сфері.
+          <strong class="text-[#1A202C]">Орієнтир інтерпретації:</strong>
+          кожна шкала оцінюється автономно від <strong>0</strong> до <strong>100 балів</strong>. Позначка <strong>50 балів</strong> — це дослідницький орієнтир, використаний у проєкті PUMA (Borritz et al., 2006), а не клінічно валідований діагностичний поріг. Показник <strong>&lt; 50</strong> розташований нижче цього орієнтира, показник <strong>≥ 50</strong> — вище. Результат не є медичним чи психологічним діагнозом.
         </div>
       </div>
 
-      <!-- 2. Diagnostic Synthesis & Session Focus -->
+      <!-- 2. Interpretation & Session Focus -->
       <div class="bg-white rounded-2xl border border-[#E2E0D8] p-6 sm:p-8 shadow-xs print-card space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E0D8] pb-4">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E] mb-1">2. Діагностичний синтез</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#1B4D4E] mb-1">2. Орієнтовна інтерпретація</div>
             <h3 class="text-lg font-semibold text-[#1A202C]">Провідний драйвер виснаження та фокус консультаційної сесії</h3>
           </div>
           <span id="primaryDriverBadge" class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-semibold border"></span>
@@ -384,8 +388,10 @@
     </div>
   </div>
 
-  <footer class="border-t border-[#E2E0D8] py-5 text-center text-xs text-[#5A6577] no-print">
-    Copenhagen Burnout Inventory (CBI) • T. S. Kristensen, M. Borritz, E. Villadsen, & K. B. Christensen (2005)
+  <footer class="border-t border-[#E2E0D8] py-5 px-4 text-center text-xs text-[#5A6577] space-y-1.5 no-print">
+    <p>Copenhagen Burnout Inventory (CBI) • T. S. Kristensen, M. Borritz, E. Villadsen, & K. B. Christensen (2005)</p>
+    <p>Орієнтир 50 балів: Borritz et al. (2006), проєкт PUMA. Методика розроблена в Національному науково-дослідному центрі робочого середовища Данії (NFA).</p>
+    <p>Український переклад неофіційний і не проходив окремої валідації. Результат має довідковий характер і не замінює консультацію фахівця.</p>
   </footer>
 
   <script>
@@ -488,7 +494,7 @@
 
       const nextBtn = document.getElementById('nextStepBtn');
       if (currentSectionIdx === SECTIONS.length - 1) {
-        nextBtn.textContent = "Сформувати діагностичний звіт →";
+        nextBtn.textContent = "Сформувати звіт →";
         nextBtn.classList.remove('bg-[#1B4D4E]', 'hover:bg-[#133839]');
         nextBtn.classList.add('bg-emerald-700', 'hover:bg-emerald-800');
       } else {
@@ -621,14 +627,14 @@
       if (score >= 50) {
         return {
           isRisk: true,
-          label: "Зона підвищеного ризику (≥ 50)",
+          label: "Вище орієнтира (≥ 50)",
           barColor: "bg-amber-600",
           textColor: "text-amber-800"
         };
       }
       return {
         isRisk: false,
-        label: "Нижче порогу ризику (< 50)",
+        label: "Нижче орієнтира (< 50)",
         barColor: "bg-[#1B4D4E]",
         textColor: "text-emerald-700"
       };
@@ -691,10 +697,10 @@
 
       if (riskDomains.length === 0) {
         synthesis = {
-          badge: "Нижче порогу ризику за всіма 3 шкалами (< 50)",
+          badge: "Нижче орієнтира за всіма 3 шкалами (< 50)",
           badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
           headline: "Енергетичний та емоційний ресурс збережений у всіх трьох сферах",
-          summary: `Показники за всіма шкалами знаходяться нижче порогу ризику (Особистісне: ${personalScore}, Робоче: ${workScore}, Управлінське: ${peopleScore}). Це свідчить про відсутність хронічного виснаження як драйвера змін — кар'єрне рішення можна проєктувати з позиції стратегічного зростання, масштабування або пошуку нових викликів.`,
+          summary: `Показники за всіма шкалами знаходяться нижче орієнтира у 50 балів (Особистісне: ${personalScore}, Робоче: ${workScore}, Управлінське: ${peopleScore}). Це свідчить про відсутність хронічного виснаження як драйвера змін — кар'єрне рішення можна проєктувати з позиції стратегічного зростання, масштабування або пошуку нових викликів.`,
           socraticQuestions: [
             "Якщо ресурсу достатньо, що саме в поточній ролі перестало давати відчуття масштабу чи професійного драйву?",
             "Який наступний кар'єрний крок ви б обрали, якби не потрібно було ні від чого «тікати»?"
@@ -705,7 +711,7 @@
           badge: "Системне перевантаження (≥ 50 за всіма 3 шкалами)",
           badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
           headline: `Високе виснаження охоплює всі сфери; найвищий показник — «${topDomain.title}» (${topDomain.score})`,
-          summary: `Поріг ризику перевищено одночасно в особистісному (${personalScore}), робочому (${workScore}) та управлінському (${peopleScore}) вимірах. Коли виснаження стає тотальним, існує високий ризик прийняти радикальне рішення про вихід із ролі виключно для зняття гострої перевтоми. На сесії варто спершу відокремити протокол відновлення базового ресурсу від стратегічних кар'єрних рішень.`,
+          summary: `Орієнтир у 50 балів перевищено одночасно в особистісному (${personalScore}), робочому (${workScore}) та управлінському (${peopleScore}) вимірах. Коли виснаження стає тотальним, існує високий ризик прийняти радикальне рішення про вихід із ролі виключно для зняття гострої перевтоми. На сесії варто спершу відокремити протокол відновлення базового ресурсу від стратегічних кар'єрних рішень.`,
           socraticQuestions: [
             "Яке рішення щодо вашої ролі чи графіка зняло б 30% тиску вже в найближчі два тижні без спалювання мостів?",
             "Де проходить межа між втомою від надмірного навантаження та реальною втратою ціннісного зв'язку з вашою справою?"
@@ -738,7 +744,7 @@
           badge: `Провідний драйвер: Особистісне вигорання (${personalScore})`,
           badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
           headline: "Загальне фізичне та психологічне виснаження перевищує суто робочі показники",
-          summary: `Показник особистісного вигорання (${personalScore} балів) є найвищим і перевищує поріг ризику, тоді як робочий (${workScore}) та міжособистісний (${peopleScore}) показники нижчі. Це важливий сигнал: втома накопичується на рівні загального життєвого контексту, здоров'я або тривалого стресу поза межами самих лише посадових обов'язків. Зміна роботи сама по собі може не вирішити проблему без перегляду режиму відновлення.`,
+          summary: `Показник особистісного вигорання (${personalScore} балів) є найвищим і перевищує орієнтир у 50 балів, тоді як робочий (${workScore}) та міжособистісний (${peopleScore}) показники нижчі. Це важливий сигнал: втома накопичується на рівні загального життєвого контексту, здоров'я або тривалого стресу поза межами самих лише посадових обов'язків. Зміна роботи сама по собі може не вирішити проблему без перегляду режиму відновлення.`,
           socraticQuestions: [
             "Які позаробочі фактори або хронічні зобов'язання зараз забирають ваш ресурс нарівні з бізнесом?",
             "Що зміниться у вашому самопочутті, якщо завтра ви отримаєте нову посаду, але збережете поточний спосіб життя та відновлення?"
@@ -776,11 +782,11 @@
             <div class="space-y-2 pt-1">
               <div class="relative w-full h-3 bg-white rounded-full overflow-hidden border border-[#E2E0D8]">
                 <div class="h-full ${d.state.barColor} rounded-full transition-all duration-500" style="width: ${barWidth}%"></div>
-                <div class="absolute top-0 bottom-0 w-0.5 bg-slate-800/65" style="left: 50%" title="Поріг ризику: 50 балів"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-slate-800/65" style="left: 50%" title="Орієнтир: 50 балів"></div>
               </div>
               <div class="flex items-center justify-between text-xs">
                 <span class="font-semibold ${d.state.textColor}">${d.state.label}</span>
-                <span class="text-[#5A6577]">Поріг: 50</span>
+                <span class="text-[#5A6577]">Орієнтир: 50</span>
               </div>
             </div>
           </div>
@@ -815,7 +821,7 @@
         `Респондент: ${rName}`,
         `Дата: ${sDate}`,
         "======================================================================",
-        "1. ПОКАЗНИКИ ЗА ТРЬОМА НЕЗАЛЕЖНИМИ ШКАЛАМИ (0–100 балів, поріг ≥ 50):"
+        "1. ПОКАЗНИКИ ЗА ТРЬОМА НЕЗАЛЕЖНИМИ ШКАЛАМИ (0–100 балів, орієнтир ≥ 50 за Borritz et al., 2006; не є діагнозом):"
       ];
 
       d.domains.forEach(dom => {
@@ -823,9 +829,11 @@
       });
 
       lines.push("======================================================================");
-      lines.push("2. ДІАГНОСТИЧНИЙ СИНТЕЗ ТА ФОКУС СЕСІЇ:");
+      lines.push("2. ОРІЄНТОВНА ІНТЕРПРЕТАЦІЯ ТА ФОКУС СЕСІЇ:");
       lines.push(`• Висновок: ${d.synthesis.headline}`);
       lines.push(`• Аналіз: ${d.synthesis.summary}`);
+      lines.push("======================================================================");
+      lines.push("Примітка: український переклад неофіційний; результат має довідковий характер.");
 
       return lines.join('\n');
     }
